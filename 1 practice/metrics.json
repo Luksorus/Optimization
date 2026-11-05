@@ -1,0 +1,16 @@
+{
+  "original": {
+    "total_lines": 251,
+    "code_lines": 197,
+    "method_count": 12,
+    "max_method_lines": 49,
+    "cyclomatic_estimate": 19
+  },
+  "refactored": {
+    "total_lines": 243,
+    "code_lines": 202,
+    "method_count": 15,
+    "max_method_lines": 45,
+    "cyclomatic_estimate": 17
+  }
+}
