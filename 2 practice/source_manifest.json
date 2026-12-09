@@ -1,0 +1,17 @@
+{
+  "archive": "RPCApp4.zip",
+  "archive_sha256": "F327634EBF266EBEF95B55DC87CB787C8866AC2A662B2D63E9F92767DC3F4373",
+  "archive_bytes": 165690,
+  "files": [
+    {
+      "path": "RPCApp4/original/Program.cs",
+      "sha256": "612642D9A0657E1620DD04381BF4822174F465C4982E231DCD4BD2A8B70DC8E0",
+      "bytes": 910
+    },
+    {
+      "path": "RPCApp4/original/RPCApp4.csproj",
+      "sha256": "9637BF69B2F7E35C1710B363BAD3A2F8AF99B8EE95644CF16C16FFFB6BE0D465",
+      "bytes": 272
+    }
+  ]
+}

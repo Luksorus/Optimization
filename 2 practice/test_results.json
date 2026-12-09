@@ -1,0 +1,11 @@
+{
+  "passed": 4291,
+  "failed": 0,
+  "seed": 1729,
+  "checks": [
+    "Exact baseline equivalence",
+    "Ascending order",
+    "Frequency preservation",
+    "Idempotence"
+  ]
+}
