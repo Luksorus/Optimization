@@ -1,13 +1,26 @@
 # Run in a fresh PowerShell 7 process: pwsh -File ./verify_behavior.ps1
 # Uses the compiler bundled with PowerShell; no NuGet packages are needed.
-param([string]$JsonPath)
+param([string]$JsonPath, [switch]$UseSdkAssemblies)
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $PSScriptRoot 'RPKApp4'
-$original = Get-Content -Raw -LiteralPath (Join-Path $root 'original/Program.cs')
-$refactored = Get-Content -Raw -LiteralPath (Join-Path $root 'refactored/Program.cs')
-# Rename only the baseline namespace so both versions can be loaded together.
-Add-Type -TypeDefinition $original.Replace('namespace RefactoringExample', 'namespace BaselineExample') -IgnoreWarnings -WarningAction SilentlyContinue
-Add-Type -TypeDefinition $refactored
+if ($UseSdkAssemblies) {
+    # Separate contexts allow the two assemblies with the same name to coexist.
+    $originalContext = [System.Runtime.Loader.AssemblyLoadContext]::new('Original', $true)
+    $refactoredContext = [System.Runtime.Loader.AssemblyLoadContext]::new('Refactored', $true)
+    $originalAssembly = $originalContext.LoadFromAssemblyPath((Join-Path $root 'original/bin/Release/net8.0/RPKApp4.dll'))
+    $refactoredAssembly = $refactoredContext.LoadFromAssemblyPath((Join-Path $root 'refactored/bin/Release/net8.0/RPKApp4.dll'))
+    $originalType = $originalAssembly.GetType('RefactoringExample.Program', $true)
+    $refactoredType = $refactoredAssembly.GetType('RefactoringExample.Program', $true)
+}
+else {
+    $original = Get-Content -Raw -LiteralPath (Join-Path $root 'original/Program.cs')
+    $refactored = Get-Content -Raw -LiteralPath (Join-Path $root 'refactored/Program.cs')
+    # Rename only the baseline namespace so both versions can be loaded together.
+    Add-Type -TypeDefinition $original.Replace('namespace RefactoringExample', 'namespace BaselineExample') -IgnoreWarnings -WarningAction SilentlyContinue
+    Add-Type -TypeDefinition $refactored
+    $originalType = [BaselineExample.Program]
+    $refactoredType = [RefactoringExample.Program]
+}
 
 function Get-Observation([type]$ProgramType, [string]$Method, [object[]]$Arguments) {
     $writer = [System.IO.StringWriter]::new()
@@ -73,8 +86,8 @@ foreach ($case in $cases) {
     $previousCulture = [System.Globalization.CultureInfo]::CurrentCulture
     try {
         if ($case.culture) { [System.Globalization.CultureInfo]::CurrentCulture = [System.Globalization.CultureInfo]::GetCultureInfo($case.culture) }
-        $before = Get-Observation ([BaselineExample.Program]) $case.method (& $case.args)
-        $after = Get-Observation ([RefactoringExample.Program]) $case.method (& $case.args)
+        $before = Get-Observation $originalType $case.method (& $case.args)
+        $after = Get-Observation $refactoredType $case.method (& $case.args)
         $passed = ($before | ConvertTo-Json -Depth 10 -Compress) -ceq ($after | ConvertTo-Json -Depth 10 -Compress)
         $results += [ordered]@{ name = $case.name; passed = $passed; original = $before; refactored = $after }
         Write-Host "$(if ($passed) { 'PASS' } else { 'FAIL' }) $($case.name)"
@@ -85,4 +98,3 @@ if ($JsonPath) { $results | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath 
 $failures = @($results | Where-Object { -not $_.passed })
 Write-Host "$($results.Count - $failures.Count)/$($results.Count) scenarios passed."
 if ($failures.Count) { throw 'Refactoring changed observable behavior.' }
-

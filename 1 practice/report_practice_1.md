@@ -89,7 +89,19 @@ UserRecord хранит исходные значения username и email ка
 
 Это подтверждает совпадение проверенных сценариев. Тесты не сравнивают стек и текст исключений, время выполнения, все возможные объекты в словаре или поведение при внешней замене глобального контекста синхронизации.
 
-.NET SDK в окружении отсутствует: сборка csproj командой dotnet build именно под net8.0 не выполнена. Компиляция и запуск через PowerShell подтверждены отдельно и не выдаются за проверку сборки проекта SDK.
+После установки SDK выполнена дополнительная проверка проектов под net8.0: .NET SDK 8.0.428, среда выполнения Microsoft.NETCore.App 8.0.34, конфигурация Release.
+
+| Проверка | Исходная версия | После рефакторинга |
+|---|---|---|
+| Сборка csproj | Успешна, 0 ошибок, 5 предупреждений | Успешна, 0 ошибок, 0 предупреждений |
+| Отдельный запуск через .NET 8 | Код выхода 0 | Код выхода 0 |
+| Сравнение полного вывода | Совпадает | Совпадает |
+
+Предупреждения исходника: CS8618 (1), CS8602 (2), CS8604 (2). Они относятся к возможным null и оставлены в неизменённом исходном коде.
+
+Дополнительно verify_behavior.ps1 запущен с параметром -UseSdkAssemblies: обе собранные DLL загружаются в отдельные AssemblyLoadContext без переименования пространств имён. Все **25 из 25** сравнительных сценариев прошли. Эти проверки выполняются внутри PowerShell; самостоятельный запуск полного Main обеих программ проверен отдельными процессами именно .NET 8. Вывод самостоятельных запусков совпал побайтно после перенаправления в UTF-8-файлы PowerShell.
+
+Для восстановления использована локальная конфигурация NuGet без внешних источников: оба проекта не имеют зависимостей PackageReference. Временные параметры окружения и файлы сборки в репозиторий не добавляются.
 
 Из каталога 1 practice, каждую команду запускать отдельным процессом:
 
@@ -98,11 +110,14 @@ pwsh -NoProfile -File ./verify_behavior.ps1 -JsonPath ./behavior_results.json
 pwsh -NoProfile -File ./generate_metrics.ps1
 ```
 
-В окружении с .NET 8 SDK дополнительно:
+Проверка с .NET 8 SDK из каталога 1 practice:
 
 ```powershell
-dotnet build RPKApp4/refactored/RPKApp4.csproj
-dotnet run --project RPKApp4/refactored/RPKApp4.csproj
+dotnet build RPKApp4/original/RPKApp4.csproj --configuration Release
+dotnet build RPKApp4/refactored/RPKApp4.csproj --configuration Release
+dotnet run --project RPKApp4/original/RPKApp4.csproj --configuration Release --no-build
+dotnet run --project RPKApp4/refactored/RPKApp4.csproj --configuration Release --no-build
+pwsh -NoProfile -File ./verify_behavior.ps1 -UseSdkAssemblies -JsonPath ./behavior_results.json
 ```
 
 ## 7. Каталог применённых техник
