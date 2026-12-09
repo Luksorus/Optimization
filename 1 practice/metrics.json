@@ -1,16 +1,193 @@
 {
   "original": {
     "total_lines": 251,
-    "code_lines": 197,
     "method_count": 12,
-    "max_method_lines": 49,
-    "cyclomatic_estimate": 19
+    "constructor_count": 0,
+    "max_method_lines": 49.0,
+    "methods": [
+      {
+        "name": "Program.Main",
+        "lines": 11,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.InitApp",
+        "lines": 11,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.SetupMiddleware",
+        "lines": 49,
+        "cyclomatic_estimate": 5
+      },
+      {
+        "name": "Program.ValidateUser",
+        "lines": 28,
+        "cyclomatic_estimate": 6
+      },
+      {
+        "name": "Program.IsValidEmail",
+        "lines": 9,
+        "cyclomatic_estimate": 2
+      },
+      {
+        "name": "Program.ChkUsrInpt",
+        "lines": 5,
+        "cyclomatic_estimate": 2
+      },
+      {
+        "name": "Program.CheckAuth",
+        "lines": 6,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.GetUserData",
+        "lines": 6,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.GetPermissions",
+        "lines": 6,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.ProcessUserRegistration",
+        "lines": 25,
+        "cyclomatic_estimate": 2
+      },
+      {
+        "name": "Program.SendWelcomeEmail",
+        "lines": 5,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.RunTests",
+        "lines": 40,
+        "cyclomatic_estimate": 1
+      }
+    ]
   },
   "refactored": {
-    "total_lines": 243,
-    "code_lines": 202,
-    "method_count": 15,
-    "max_method_lines": 45,
-    "cyclomatic_estimate": 17
+    "total_lines": 246,
+    "method_count": 23,
+    "constructor_count": 3,
+    "max_method_lines": 38.0,
+    "methods": [
+      {
+        "name": "Program.Main",
+        "lines": 7,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.InitApp",
+        "lines": 6,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.SetupMiddleware",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.ValidateUser",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.IsValidEmail",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.ChkUsrInpt",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.CheckAuth",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.GetUserData",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.GetPermissions",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.ProcessUserRegistration",
+        "lines": 2,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.SendWelcomeEmail",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "Program.RunTests",
+        "lines": 26,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "MiddlewareInitializer.InitializeAsync",
+        "lines": 38,
+        "cyclomatic_estimate": 5
+      },
+      {
+        "name": "UserValidator.Validate",
+        "lines": 28,
+        "cyclomatic_estimate": 6
+      },
+      {
+        "name": "UserValidator.IsValidEmail",
+        "lines": 5,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "UserValidator.HasEmailMarker",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "UserValidator.IsValidUserInput",
+        "lines": 5,
+        "cyclomatic_estimate": 2
+      },
+      {
+        "name": "RegistrationService.Register",
+        "lines": 14,
+        "cyclomatic_estimate": 2
+      },
+      {
+        "name": "NotificationService.SendWelcomeEmail",
+        "lines": 1,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "AuthenticationService.CheckAuthAsync",
+        "lines": 6,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "AuthenticationService.GetUserDataAsync",
+        "lines": 6,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "AuthenticationService.GetPermissionsAsync",
+        "lines": 6,
+        "cyclomatic_estimate": 1
+      },
+      {
+        "name": "UserRecord.From",
+        "lines": 2,
+        "cyclomatic_estimate": 1
+      }
+    ]
   }
 }

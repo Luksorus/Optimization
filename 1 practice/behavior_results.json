@@ -1,0 +1,470 @@
+[
+  {
+    "name": "Full application",
+    "passed": true,
+    "original": {
+      "result": null,
+      "output": "=== Starting Application ===\n\r\nInitializing application...\r\nSetting up middleware...\r\nChecking authentication...\r\nAuthenticating user: user123\r\nUser 123 authenticated successfully\r\nFetching user data...\r\nFetching data for user ID: 123\r\nUser role: admin\r\nChecking permissions...\r\nChecking permissions for role: admin\r\nAccess granted to all resources\r\nMiddleware setup completed\r\nApplication started!\r\n\n=== Running Tests ===\n\r\nTesting user input validation:\r\nChecking user input: abc\r\nResult for 'abc': True\r\nChecking user input: a\r\nResult for 'a': False\r\n\nTesting email validation:\r\nValidating email: test@example.com\r\nResult for 'test@example.com': True\r\nValidating email: invalid-email\r\nResult for 'invalid-email': False\r\n\nTesting user registration:\r\n\n--- Processing User Registration ---\r\nValidating user:   JohnDoe  \r\nSanitized username: johndoe\r\nValidating email: john@example.com\r\nUser validation successful\r\nUser johndoe created successfully\r\nSending welcome email to john@example.com\r\n--- User Registration Completed ---\n\r\n\n--- Processing User Registration ---\r\nValidating user: Alice\r\nSanitized username: alice\r\nValidation failed: invalid email format\r\nUser registration failed: validation error\r\n\n--- Processing User Registration ---\r\nValidating user: Bob\r\nSanitized username: bob\r\nValidating email: bob@example.com\r\nUser validation successful\r\nUser bob created successfully\r\nSending welcome email to bob@example.com\r\n--- User Registration Completed ---\n\r\n=== Tests Completed ===\n\r\n\n=== Application Completed ===\r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": null,
+      "output": "=== Starting Application ===\n\r\nInitializing application...\r\nSetting up middleware...\r\nChecking authentication...\r\nAuthenticating user: user123\r\nUser 123 authenticated successfully\r\nFetching user data...\r\nFetching data for user ID: 123\r\nUser role: admin\r\nChecking permissions...\r\nChecking permissions for role: admin\r\nAccess granted to all resources\r\nMiddleware setup completed\r\nApplication started!\r\n\n=== Running Tests ===\n\r\nTesting user input validation:\r\nChecking user input: abc\r\nResult for 'abc': True\r\nChecking user input: a\r\nResult for 'a': False\r\n\nTesting email validation:\r\nValidating email: test@example.com\r\nResult for 'test@example.com': True\r\nValidating email: invalid-email\r\nResult for 'invalid-email': False\r\n\nTesting user registration:\r\n\n--- Processing User Registration ---\r\nValidating user:   JohnDoe  \r\nSanitized username: johndoe\r\nValidating email: john@example.com\r\nUser validation successful\r\nUser johndoe created successfully\r\nSending welcome email to john@example.com\r\n--- User Registration Completed ---\n\r\n\n--- Processing User Registration ---\r\nValidating user: Alice\r\nSanitized username: alice\r\nValidation failed: invalid email format\r\nUser registration failed: validation error\r\n\n--- Processing User Registration ---\r\nValidating user: Bob\r\nSanitized username: bob\r\nValidating email: bob@example.com\r\nUser validation successful\r\nUser bob created successfully\r\nSending welcome email to bob@example.com\r\n--- User Registration Completed ---\n\r\n=== Tests Completed ===\n\r\n\n=== Application Completed ===\r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "Valid registration",
+    "passed": true,
+    "original": {
+      "result": null,
+      "output": "\n--- Processing User Registration ---\r\nValidating user:   JohnDoe  \r\nSanitized username: johndoe\r\nValidating email: john@example.com\r\nUser validation successful\r\nUser johndoe created successfully\r\nSending welcome email to john@example.com\r\n--- User Registration Completed ---\n\r\n",
+      "exception": null,
+      "data": {
+        "email": "john@example.com",
+        "username": "johndoe"
+      }
+    },
+    "refactored": {
+      "result": null,
+      "output": "\n--- Processing User Registration ---\r\nValidating user:   JohnDoe  \r\nSanitized username: johndoe\r\nValidating email: john@example.com\r\nUser validation successful\r\nUser johndoe created successfully\r\nSending welcome email to john@example.com\r\n--- User Registration Completed ---\n\r\n",
+      "exception": null,
+      "data": {
+        "email": "john@example.com",
+        "username": "johndoe"
+      }
+    }
+  },
+  {
+    "name": "Invalid email registration",
+    "passed": true,
+    "original": {
+      "result": null,
+      "output": "\n--- Processing User Registration ---\r\nValidating user: Alice\r\nSanitized username: alice\r\nValidation failed: invalid email format\r\nUser registration failed: validation error\r\n",
+      "exception": null,
+      "data": {
+        "email": "invalid-email",
+        "username": "alice"
+      }
+    },
+    "refactored": {
+      "result": null,
+      "output": "\n--- Processing User Registration ---\r\nValidating user: Alice\r\nSanitized username: alice\r\nValidation failed: invalid email format\r\nUser registration failed: validation error\r\n",
+      "exception": null,
+      "data": {
+        "email": "invalid-email",
+        "username": "alice"
+      }
+    }
+  },
+  {
+    "name": "Valid user",
+    "passed": true,
+    "original": {
+      "result": true,
+      "output": "Validating user:   Bob  \r\nSanitized username: bob\r\nValidating email: bob@example.com\r\nUser validation successful\r\n",
+      "exception": null,
+      "data": {
+        "email": "bob@example.com",
+        "username": "bob"
+      }
+    },
+    "refactored": {
+      "result": true,
+      "output": "Validating user:   Bob  \r\nSanitized username: bob\r\nValidating email: bob@example.com\r\nUser validation successful\r\n",
+      "exception": null,
+      "data": {
+        "email": "bob@example.com",
+        "username": "bob"
+      }
+    }
+  },
+  {
+    "name": "Missing username",
+    "passed": true,
+    "original": {
+      "result": null,
+      "output": "",
+      "exception": "System.Collections.Generic.KeyNotFoundException",
+      "data": {
+        "email": "x@y"
+      }
+    },
+    "refactored": {
+      "result": null,
+      "output": "",
+      "exception": "System.Collections.Generic.KeyNotFoundException",
+      "data": {
+        "email": "x@y"
+      }
+    }
+  },
+  {
+    "name": "Null username",
+    "passed": true,
+    "original": {
+      "result": null,
+      "output": "Validating user: \r\n",
+      "exception": "System.NullReferenceException",
+      "data": {
+        "email": "x@y",
+        "username": null
+      }
+    },
+    "refactored": {
+      "result": null,
+      "output": "Validating user: \r\n",
+      "exception": "System.NullReferenceException",
+      "data": {
+        "email": "x@y",
+        "username": null
+      }
+    }
+  },
+  {
+    "name": "Empty username",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Validating user: \r\nValidation failed: username is required\r\n",
+      "exception": null,
+      "data": {
+        "email": "x@y",
+        "username": ""
+      }
+    },
+    "refactored": {
+      "result": false,
+      "output": "Validating user: \r\nValidation failed: username is required\r\n",
+      "exception": null,
+      "data": {
+        "email": "x@y",
+        "username": ""
+      }
+    }
+  },
+  {
+    "name": "Whitespace username",
+    "passed": true,
+    "original": {
+      "result": true,
+      "output": "Validating user:    \r\nSanitized username: \r\nValidating email: x@y\r\nUser validation successful\r\n",
+      "exception": null,
+      "data": {
+        "email": "x@y",
+        "username": ""
+      }
+    },
+    "refactored": {
+      "result": true,
+      "output": "Validating user:    \r\nSanitized username: \r\nValidating email: x@y\r\nUser validation successful\r\n",
+      "exception": null,
+      "data": {
+        "email": "x@y",
+        "username": ""
+      }
+    }
+  },
+  {
+    "name": "Missing email",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Validating user: Alice\r\nSanitized username: alice\r\nValidation failed: invalid email format\r\n",
+      "exception": null,
+      "data": {
+        "username": "alice"
+      }
+    },
+    "refactored": {
+      "result": false,
+      "output": "Validating user: Alice\r\nSanitized username: alice\r\nValidation failed: invalid email format\r\n",
+      "exception": null,
+      "data": {
+        "username": "alice"
+      }
+    }
+  },
+  {
+    "name": "Null email",
+    "passed": true,
+    "original": {
+      "result": null,
+      "output": "Validating user: Alice\r\nSanitized username: alice\r\n",
+      "exception": "System.NullReferenceException",
+      "data": {
+        "email": null,
+        "username": "alice"
+      }
+    },
+    "refactored": {
+      "result": null,
+      "output": "Validating user: Alice\r\nSanitized username: alice\r\n",
+      "exception": "System.NullReferenceException",
+      "data": {
+        "email": null,
+        "username": "alice"
+      }
+    }
+  },
+  {
+    "name": "Invalid email",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Validating user: Alice\r\nSanitized username: alice\r\nValidation failed: invalid email format\r\n",
+      "exception": null,
+      "data": {
+        "email": "invalid-email",
+        "username": "alice"
+      }
+    },
+    "refactored": {
+      "result": false,
+      "output": "Validating user: Alice\r\nSanitized username: alice\r\nValidation failed: invalid email format\r\n",
+      "exception": null,
+      "data": {
+        "email": "invalid-email",
+        "username": "alice"
+      }
+    }
+  },
+  {
+    "name": "Minimal accepted email",
+    "passed": true,
+    "original": {
+      "result": true,
+      "output": "Validating user: Bob\r\nSanitized username: bob\r\nValidating email: @\r\nUser validation successful\r\n",
+      "exception": null,
+      "data": {
+        "email": "@",
+        "username": "bob"
+      }
+    },
+    "refactored": {
+      "result": true,
+      "output": "Validating user: Bob\r\nSanitized username: bob\r\nValidating email: @\r\nUser validation successful\r\n",
+      "exception": null,
+      "data": {
+        "email": "@",
+        "username": "bob"
+      }
+    }
+  },
+  {
+    "name": "Turkish casing",
+    "passed": true,
+    "original": {
+      "result": true,
+      "output": "Validating user:  I \r\nSanitized username: ı\r\nValidating email: i@example.com\r\nUser validation successful\r\n",
+      "exception": null,
+      "data": {
+        "email": "i@example.com",
+        "username": "ı"
+      }
+    },
+    "refactored": {
+      "result": true,
+      "output": "Validating user:  I \r\nSanitized username: ı\r\nValidating email: i@example.com\r\nUser validation successful\r\n",
+      "exception": null,
+      "data": {
+        "email": "i@example.com",
+        "username": "ı"
+      }
+    }
+  },
+  {
+    "name": "IsValidEmail []",
+    "passed": true,
+    "original": {
+      "result": null,
+      "output": "Validating email: \r\n",
+      "exception": "System.NullReferenceException",
+      "data": null
+    },
+    "refactored": {
+      "result": null,
+      "output": "Validating email: \r\n",
+      "exception": "System.NullReferenceException",
+      "data": null
+    }
+  },
+  {
+    "name": "IsValidEmail []",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Validating email: \r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": false,
+      "output": "Validating email: \r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "IsValidEmail [   ]",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Validating email:    \r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": false,
+      "output": "Validating email:    \r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "IsValidEmail [@]",
+    "passed": true,
+    "original": {
+      "result": true,
+      "output": "Validating email: @\r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": true,
+      "output": "Validating email: @\r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "IsValidEmail [invalid-email]",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Validating email: invalid-email\r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": false,
+      "output": "Validating email: invalid-email\r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "IsValidEmail [test@example.com]",
+    "passed": true,
+    "original": {
+      "result": true,
+      "output": "Validating email: test@example.com\r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": true,
+      "output": "Validating email: test@example.com\r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "ChkUsrInpt []",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Checking user input: \r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": false,
+      "output": "Checking user input: \r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "ChkUsrInpt []",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Checking user input: \r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": false,
+      "output": "Checking user input: \r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "ChkUsrInpt [a]",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Checking user input: a\r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": false,
+      "output": "Checking user input: a\r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "ChkUsrInpt [ab]",
+    "passed": true,
+    "original": {
+      "result": false,
+      "output": "Checking user input: ab\r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": false,
+      "output": "Checking user input: ab\r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "ChkUsrInpt [abc]",
+    "passed": true,
+    "original": {
+      "result": true,
+      "output": "Checking user input: abc\r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": true,
+      "output": "Checking user input: abc\r\n",
+      "exception": null,
+      "data": null
+    }
+  },
+  {
+    "name": "ChkUsrInpt [   ]",
+    "passed": true,
+    "original": {
+      "result": true,
+      "output": "Checking user input:    \r\n",
+      "exception": null,
+      "data": null
+    },
+    "refactored": {
+      "result": true,
+      "output": "Checking user input:    \r\n",
+      "exception": null,
+      "data": null
+    }
+  }
+]

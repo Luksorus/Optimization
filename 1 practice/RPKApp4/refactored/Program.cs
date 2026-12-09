@@ -135,26 +135,26 @@ public sealed class UserValidator
 {
     public bool Validate(Dictionary<string, object> userData)
     {
-        if (!userData.TryGetValue("username", out var usernameValue))
+        // Preserve the original lookup order, exceptions and current-culture rules.
+        Console.WriteLine($"Validating user: {userData["username"]}");
+        if (!userData.ContainsKey("username") || string.IsNullOrEmpty(userData["username"].ToString()))
         {
             Console.WriteLine("Validation failed: username is required");
             return false;
         }
 
-        Console.WriteLine($"Validating user: {usernameValue}");
-        if (string.IsNullOrWhiteSpace(usernameValue?.ToString()))
-        {
-            Console.WriteLine("Validation failed: username is required");
-            return false;
-        }
-
-        var username = usernameValue.ToString()!.Trim().ToLowerInvariant();
+        var username = userData["username"].ToString()!.Trim().ToLower();
         userData["username"] = username;
         Console.WriteLine($"Sanitized username: {username}");
-        if (!userData.TryGetValue("email", out var emailValue) ||
-            !IsValidEmail(emailValue?.ToString() ?? string.Empty))
+        if (!userData.ContainsKey("email") || !HasEmailMarker(userData["email"].ToString()!))
         {
             Console.WriteLine("Validation failed: invalid email format");
+            return false;
+        }
+
+        if (!IsValidEmail(userData["email"].ToString()!))
+        {
+            Console.WriteLine("Validation failed: email is invalid");
             return false;
         }
 
@@ -165,8 +165,10 @@ public sealed class UserValidator
     public bool IsValidEmail(string email)
     {
         Console.WriteLine($"Validating email: {email}");
-        return !string.IsNullOrWhiteSpace(email) && email.Contains('@');
+        return HasEmailMarker(email);
     }
+
+    private static bool HasEmailMarker(string email) => email.Contains("@");
 
     public bool IsValidUserInput(string value)
     {
@@ -197,7 +199,7 @@ public sealed class RegistrationService
 
         var user = UserRecord.From(userData);
         Console.WriteLine($"User {user.Username} created successfully");
-        notifications.SendWelcomeEmail(user.Email);
+        notifications.SendWelcomeEmail(user.Email.ToString()!);
         Console.WriteLine("--- User Registration Completed ---\n");
     }
 }
@@ -231,13 +233,14 @@ public sealed class AuthenticationService
     }
 }
 
-public sealed record UserRecord(string Username, string Email, DateTime CreatedAt)
+public sealed record UserRecord(object Username, object Email, DateTime CreatedAt)
 {
     public static UserRecord From(Dictionary<string, object> data) =>
-        new(data["username"].ToString()!, data["email"].ToString()!, DateTime.Now);
+        new(data["username"], data["email"], DateTime.Now);
 }
 
 public sealed class AuthResult { public bool IsAuthenticated { get; set; } public int UserId { get; set; } }
 public sealed class UserData { public bool IsValid { get; set; } public string Role { get; set; } = string.Empty; }
 public sealed class PermissionResult { public bool CanAccess { get; set; } }
+
 
